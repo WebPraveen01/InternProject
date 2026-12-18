@@ -56,3 +56,92 @@ You may add fields if your design needs them; say which and why.
 - **Built page quality:** the live link works on phone and laptop, with real data and both themes.
 - **States and real data:** empty and overloaded states handled well.
 - **Consistency:** the same spacing, type sizes and colours throughout.
+
+
+<!-- <-----My Work -->
+
+# All Work Dashboard Redesign
+
+## Overview
+
+This project is a redesigned All Work dashboard for a production studio work tracker.
+
+The goal was to help users quickly identify which jobs need attention, understand the current workload, and find specific jobs using search and filters.
+
+## Three important questions
+
+The redesigned dashboard focuses on answering these three questions within five seconds:
+
+1. **Which jobs are overdue or due today?**  
+   The summary cards display overdue and due-today counts, while the attention section highlights the relevant jobs.
+
+2. **Which jobs are blocked?**  
+   A dedicated blocked count is displayed in the summary section, and blocked jobs receive higher visibility in the attention section.
+
+3. **Which jobs need immediate attention?**  
+   The attention section highlights overdue, due-today, blocked, urgent, and high-priority jobs.
+
+## What I removed, grouped, and moved
+
+### 1. What I removed
+
+- Removed the original flat table-based presentation.
+- Removed the equal visual emphasis given to every job.
+- Reduced the need to scan all job columns to identify urgent work.
+
+**Why:** The original layout made important jobs difficult to identify quickly. The redesigned layout gives greater visibility to jobs that need attention while retaining the underlying job information.
+
+### 2. What I grouped
+
+- Grouped key workload metrics into summary cards: Total Jobs, Overdue, Due Today, and Blocked.
+- Grouped overdue, due-today, blocked, urgent, and high-priority jobs into an Attention section.
+- Grouped search and client, status, and priority filters together above the jobs list.
+
+**Why:** Grouping related information makes the dashboard easier to scan and helps users understand the workload without searching through the entire list.
+
+### 3. What I moved
+
+- Moved client navigation into the sidebar.
+- Moved important workload information to the top of the dashboard.
+- Moved the complete jobs list below the attention section.
+- Placed search and filters directly above the jobs list.
+
+**Why:** This creates a clearer information hierarchy. Users see important information first and can then explore individual jobs when needed.
+
+## Features
+
+- Dynamic data loading from JSON files.
+- Summary cards showing job counts.
+- Attention section for important jobs.
+- Search by job ID, title, client, brand, type, and owner.
+- Client, status, and priority filters.
+- Clear filters functionality.
+- Light and dark themes.
+- Responsive layout for desktop and mobile.
+- Employee initials mapped to full names using people data.
+
+## Technologies Used
+
+- HTML
+- CSS
+- JavaScript
+- JSON
+
+## Data Sources
+
+- `data/work-items.json`
+- `data/people-and-clients.json`
+
+The dashboard reads the job, client, and employee information from these JSON files rather than relying on hard-coded job cards.
+
+## AI Usage
+
+AI assistance was used to help some async function code and take help of AI writing for css Part
+
+## Live Demo  https://internproject-henna.vercel.app/
+
+[Add your deployed Netlify or Vercel URL here]
+
+## GitHub Repository  https://github.com/WebPraveen01/InternProject
+
+[Add your GitHub repository URL here]
