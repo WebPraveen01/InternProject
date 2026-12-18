@@ -1,58 +1,324 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>All work · Workspace</title>
+
+  <title>All Work | Workspace</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
+  <!-- Sidebar -->
   <aside class="sidebar">
-    <div class="brand">Workspace</div>
-    <nav>
-      <p class="nav-label">Production</p>
-      <a class="nav-link is-active" href="#">All work</a>
-      <a class="nav-link" href="#">Shoots</a>
-      <a class="nav-link" href="#">Post</a>
-      <a class="nav-link" href="#">Deliveries</a>
+
+    <div class="brand">
+      <span class="brand-icon">W</span>
+      <span>Workspace</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <p class="nav-label">Workspace</p>
+
+      <a href="#" class="nav-link is-active">
+        <span class="nav-icon">▦</span>
+        All Work
+      </a>
+
+      <a href="#" class="nav-link">
+        <span class="nav-icon">◷</span>
+        Shoots
+      </a>
+
+      <a href="#" class="nav-link">
+        <span class="nav-icon">✎</span>
+        Post Production
+      </a>
+
+      <a href="#" class="nav-link">
+        <span class="nav-icon">↗</span>
+        Deliveries
+      </a>
 
       <p class="nav-label">Clients</p>
-      <div id="client-links"></div>
 
-      <p class="nav-label">Internal</p>
-      <a class="nav-link" href="#">Admin</a>
-      <a class="nav-link" href="#">Hiring</a>
+      <div id="client-links">
+        <!-- Client links will be generated from JSON -->
+      </div>
+
     </nav>
+
+    <div class="sidebar-footer">
+      <p>Production Workspace</p>
+      <span>All work in one place</span>
+    </div>
+
   </aside>
 
+
+  <!-- Main Content -->
   <main class="main">
+
+    <!-- Page Header -->
     <header class="page-head">
-      <p class="eyebrow">Production</p>
-      <h1>All work</h1>
-      <p class="subtitle" id="subtitle"></p>
+
+      <div class="page-heading">
+        <p class="eyebrow">Production / Overview</p>
+
+        <h1>All Work</h1>
+
+        <p class="subtitle" id="subtitle">
+          Loading workspace...
+        </p>
+      </div>
+
+      <div class="header-actions">
+
+        <span class="today-date" id="today-date"></span>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Toggle dark mode"
+        >
+          ☾
+        </button>
+
+      </div>
+
     </header>
 
-    <table class="work-table">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Title</th>
-          <th>Client</th>
-          <th>Brand</th>
-          <th>Type</th>
-          <th>Status</th>
-          <th>Priority</th>
-          <th>Owners</th>
-          <th>Due</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
+
+    <!-- Summary Cards -->
+    <section class="summary-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Workspace overview</p>
+          <h2>Today's snapshot</h2>
+        </div>
+      </div>
+
+      <div class="summary-grid">
+
+        <article class="summary-card">
+          <div class="summary-card-top">
+            <span>Total jobs</span>
+            <span class="summary-icon">▦</span>
+          </div>
+
+          <h3 id="total-count">0</h3>
+
+          <p>Across all clients</p>
+        </article>
+
+
+        <article class="summary-card overdue-card">
+          <div class="summary-card-top">
+            <span>Overdue</span>
+            <span class="summary-icon">!</span>
+          </div>
+
+          <h3 id="overdue-count">0</h3>
+
+          <p>Need immediate attention</p>
+        </article>
+
+
+        <article class="summary-card today-card">
+          <div class="summary-card-top">
+            <span>Due today</span>
+            <span class="summary-icon">◷</span>
+          </div>
+
+          <h3 id="due-today-count">0</h3>
+
+          <p>Deadlines approaching</p>
+        </article>
+
+
+        <article class="summary-card blocked-card">
+          <div class="summary-card-top">
+            <span>Blocked</span>
+            <span class="summary-icon">⊘</span>
+          </div>
+
+          <h3 id="blocked-count">0</h3>
+
+          <p>Waiting for resolution</p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- Attention Required -->
+    <section class="attention-section">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">Priority monitoring</p>
+          <h2>Needs attention</h2>
+        </div>
+
+        <span class="attention-total" id="attention-total">
+          0 jobs
+        </span>
+
+      </div>
+
+      <div id="attention-list" class="attention-list">
+
+        <!-- Attention jobs will be generated using JavaScript -->
+
+      </div>
+
+    </section>
+
+
+    <!-- All Jobs -->
+    <section class="jobs-section">
+
+      <div class="section-heading jobs-heading">
+
+        <div>
+          <p class="eyebrow">Production pipeline</p>
+          <h2>All jobs</h2>
+          <p class="section-description" id="jobs-count">
+            All production tasks
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Search and Filters -->
+      <div class="filters-container">
+
+        <div class="search-box">
+
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Search jobs, clients or owners..."
+            aria-label="Search jobs"
+          >
+
+        </div>
+
+
+        <div class="filter-group">
+
+          <select id="client-filter" aria-label="Filter by client">
+            <option value="">All clients</option>
+          </select>
+
+
+          <select id="status-filter" aria-label="Filter by status">
+            <option value="">All statuses</option>
+            <option value="todo">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="client_review">Client review</option>
+            <option value="blocked">Blocked</option>
+            <option value="done">Done</option>
+          </select>
+
+
+          <select id="priority-filter" aria-label="Filter by priority">
+            <option value="">All priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+          </select>
+
+
+          <button
+            type="button"
+            id="clear-filters"
+            class="clear-filters"
+          >
+            Clear filters
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Job List -->
+      <div class="jobs-container">
+
+        <div class="jobs-list-header">
+          <span>Job details</span>
+          <span>Client</span>
+          <span>Status</span>
+          <span>Priority</span>
+          <span>Owners</span>
+          <span>Due date</span>
+        </div>
+
+
+        <div id="jobs-list">
+
+          <!-- Jobs will be generated using JavaScript -->
+
+        </div>
+
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+
+          <div class="empty-icon">⌕</div>
+
+          <h3>No jobs found</h3>
+
+          <p>
+            No jobs match your current search or filters.
+            Try changing your filters.
+          </p>
+
+          <button
+            type="button"
+            id="empty-clear-filters"
+            class="clear-filters"
+          >
+            Clear filters
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <p>Workspace · Production management</p>
+    </footer>
+
   </main>
 
+
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
